@@ -1,0 +1,15 @@
+{
+  "name": "hearth-open-studio",
+  "version": "0.1.0",
+  "description": "Hearth: a personal open-model AI studio that calls Nebius Token Factory directly.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

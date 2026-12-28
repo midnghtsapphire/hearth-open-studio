@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hearth — your own open-model AI studio</title>
+  <meta name="description" content="A personal AI studio that runs open models through Nebius Token Factory, with your prompts and documents kept under your control." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to chat</a>
+  <header class="top">
+    <div class="brand">
+      <img src="favicon.svg" alt="" width="40" height="40" />
+      <div>
+        <h1>Hearth</h1>
+        <p class="tag">Your own open-model AI studio</p>
+      </div>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">Checking connection…</div>
+  </header>
+
+  <div class="layout">
+    <aside class="side" aria-label="Studio settings">
+      <section>
+        <h2>Model</h2>
+        <label for="model">Open model on Nebius Token Factory</label>
+        <select id="model"></select>
+        <label for="customModel">Or type any Token Factory model id</label>
+        <input id="customModel" type="text" placeholder="e.g. nvidia/Nemotron-3.5-Super-VL" autocomplete="off" />
+        <p class="hint" id="modelNote"></p>
+      </section>
+
+      <section>
+        <h2>Persona</h2>
+        <label for="persona">How Hearth should answer</label>
+        <select id="persona">
+          <option value="helper">Helpful assistant</option>
+          <option value="plain">Plain-language explainer</option>
+          <option value="writer">Careful writer and editor</option>
+          <option value="coder">Coding partner</option>
+          <option value="researcher">Careful researcher (says when unsure)</option>
+          <option value="custom">Custom instructions…</option>
+        </select>
+        <label for="systemPrompt">Instructions</label>
+        <textarea id="systemPrompt" rows="4"></textarea>
+        <label for="temperature">Creativity: <output id="tempOut">0.6</output></label>
+        <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.6" />
+      </section>
+
+      <section>
+        <h2>Your documents</h2>
+        <p class="hint">Add text files (.txt, .md, .csv, .json). They stay in this browser and are only sent with your question to the model.</p>
+        <label class="filebtn" for="docFile">Add document</label>
+        <input id="docFile" type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown" multiple />
+        <ul id="docList" class="docs"></ul>
+      </section>
+
+      <section>
+        <h2>Conversations</h2>
+        <button id="newChat" type="button">New conversation</button>
+        <ul id="chatList" class="docs"></ul>
+        <div class="row">
+          <button id="exportMd" type="button" class="secondary">Export .md</button>
+          <button id="exportJson" type="button" class="secondary">Export .json</button>
+        </div>
+      </section>
+    </aside>
+
+    <main id="main" class="chat">
+      <div id="messages" class="messages" aria-live="polite" aria-label="Conversation">
+        <div class="welcome" id="welcome">
+          <h2>Welcome to your Hearth</h2>
+          <p>Ask anything, attach an image, or add your own documents. Every answer comes from an open model served by <strong>Nebius Token Factory</strong>, called directly from this app's server.</p>
+          <div class="chips">
+            <button type="button" class="chip" data-prompt="Explain, in plain language, why open-weight models matter for people who want control over their AI.">Why open models?</button>
+            <button type="button" class="chip" data-prompt="Help me draft a short, friendly email asking a local library about hosting a community workshop.">Draft an email</button>
+            <button type="button" class="chip" data-prompt="Give me a simple 5-step plan to organize my week.">Plan my week</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <div id="attachPreview" class="attach" hidden></div>
+        <label for="prompt" class="sr">Your message</label>
+        <textarea id="prompt" rows="2" placeholder="Message Hearth… (Enter to send, Shift+Enter for a new line)"></textarea>
+        <div class="composer-actions">
+          <label class="filebtn secondary" for="imgFile">Attach image</label>
+          <input id="imgFile" type="file" accept="image/*" />
+          <label class="check"><input id="useDocs" type="checkbox" checked /> Use my documents</label>
+          <span class="spacer"></span>
+          <button id="stopBtn" type="button" class="secondary" hidden>Stop</button>
+          <button id="sendBtn" type="submit">Send</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <span>Runs open models through Nebius Token Factory. Conversations are saved only in this browser.</span>
+  </footer>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

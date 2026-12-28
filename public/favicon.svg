@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hearth flame">
+  <rect width="64" height="64" rx="14" fill="#ffffff" stroke="#b8430f" stroke-width="3"/>
+  <path d="M32 8c4 9-6 13-6 22a6 6 0 0 0 12 0c0-3-1-5-1-5 6 4 9 9 9 15a14 14 0 0 1-28 0c0-12 10-18 14-32z" fill="#ffb36b" stroke="#7a2a06" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="14" y="52" width="36" height="5" rx="2" fill="#7a2a06"/>
+</svg>
