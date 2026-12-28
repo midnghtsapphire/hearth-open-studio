@@ -9,6 +9,13 @@
 - Verification: `npm test` 6/6 passing; UI exercised in headless Chrome against a local Token Factory stand-in (streaming reply rendered, follow-up turn, new conversation, export). Not yet run against the live Token Factory API because no Nebius API key is available yet.
 - Status: repository private until checked for secrets and unwanted signatures, then made public as the hackathon requires a public repository.
 
+## 2026-12-28 — Repository made public
+
+- Checked the repository for secrets and unwanted signatures: none found. GitHub detects the MIT LICENSE.
+- Visibility changed from private to public (commit e002d32), as the hackathon requires a public code repository. Audrey approved entering the contests on 2026-12-28.
+- Superseded: the earlier status line "repository private until checked..." is superseded by this entry.
+
 ## Superseded — do not use
 
-- (none)
+- 2026-12-28 status "repository private until checked for secrets and unwanted signatures, then made public" — superseded by the public-visibility entry above.
+
