@@ -19,3 +19,7 @@
 
 - 2026-12-28 status "repository private until checked for secrets and unwanted signatures, then made public" — superseded by the public-visibility entry above.
 
+
+## 2026-12-28 — Submission draft added
+
+- docs/submission/devpost-submission-draft.md holds the Devpost field drafts and the demo video script. Video not recorded; live Token Factory run still needs a Nebius API key.

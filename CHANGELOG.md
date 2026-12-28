@@ -7,3 +7,5 @@
 - Added automated tests with a local Token Factory stand-in (6 passing).
 - Added README with setup and run instructions, MIT LICENSE, .env.example, .gitignore, Library/ with source references, and this changelog and ledger.
 - Made the repository public so it can be linked from the hackathon submission.
+
+- Added docs/submission/devpost-submission-draft.md (Devpost fields and demo video script).
